@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AURORA CRAFT — уютное выживание в Minecraft без лагов и читеров</title>
+<meta name="description" content="AURORA CRAFT — уютный Minecraft-сервер: экономика, кланы и ивенты каждые выходные. Без лагов и читеров, поддержка 24/7. IP: play.auroracraft.ru">
+<meta name="theme-color" content="#0a0c12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=Onest:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0c12;
+    --surface:#10131b;
+    --surface-2:#161a24;
+    --surface-3:#1d2230;
+    --line:rgba(238,240,245,.08);
+    --line-2:rgba(238,240,245,.14);
+    --text:#eef0f5;
+    --text-2:#a6adbc;
+    --text-3:#7c8496;
+    --accent:#5fe3b0;
+    --accent-ink:#06140e;
+    --serif:'Lora',Georgia,'Times New Roman',serif;
+    --sans:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.5;font-weight:400;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,p,ul,figure{margin:0}
+  a{color:inherit}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  svg{display:block}
+  ::selection{background:rgba(95,227,176,.28)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+  [id]{scroll-margin-top:88px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .wrap{width:min(1200px,100% - 64px);margin-inline:auto}
+
+  /* header */
+  .site-head{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:32px;height:64px}
+  .brand{display:inline-flex;align-items:center;gap:10px;font-size:17px;font-weight:500;letter-spacing:.02em;text-decoration:none}
+  .brand svg{width:20px;height:20px;color:var(--accent);flex:none}
+  .nav-links{display:flex;gap:24px;margin-left:auto}
+  .nav-links a{color:var(--text-2);text-decoration:none;font-size:14px;padding:8px 0;transition:color .14s var(--ease)}
+  .nav-links a:hover{color:var(--text)}
+  .nav-links .nav-mobile-cta{display:none}
+  .nav-toggle{display:none;width:40px;height:40px;margin-left:auto;border-radius:10px;border:1px solid var(--line);place-items:center;color:var(--text)}
+  .nav-toggle svg{width:20px;height:20px;stroke-width:1.5}
+  .nav-toggle .i-x{display:none}
+  .site-head.open .nav-toggle .i-x{display:block}
+  .site-head.open .nav-toggle .i-menu{display:none}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:10px;font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap;transition:background-color .14s var(--ease),border-color .14s var(--ease),color .14s var(--ease),transform .12s var(--ease)}
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-primary:hover{background:#74ecc1}
+  .btn-secondary{background:var(--surface-2);color:var(--text);border:1px solid var(--line-2)}
+  .btn-secondary:hover{background:var(--surface-3);border-color:rgba(238,240,245,.2)}
+  .btn-sm{height:36px;padding:0 16px;font-size:14px;border-radius:9px}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:56px;align-items:center;padding:96px 0 80px}
+  .eyebrow{font-size:13px;color:var(--text-3);letter-spacing:.02em;margin-bottom:16px}
+  h1{font-family:var(--serif);font-weight:500;font-size:clamp(38px,4.3vw,58px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+  .lead{margin-top:20px;font-size:19px;line-height:1.5;color:var(--text-2);max-width:34rem}
+  .cta-row{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+  .ip-row{margin-top:24px;display:inline-flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+  .ip-label{font-size:13px;color:var(--text-3)}
+  .ip-value{font-size:17px;font-weight:500;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+  .copy-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line);color:var(--text-2);font-size:13px;font-weight:500;transition:background-color .14s var(--ease),color .14s var(--ease),border-color .14s var(--ease)}
+  .copy-btn:hover{background:var(--surface-3);color:var(--text);border-color:var(--line-2)}
+  .copy-btn svg{width:16px;height:16px;flex:none;stroke-width:1.5}
+  .copy-btn .i-check{display:none}
+  .copy-btn.copied{color:var(--accent);border-color:rgba(95,227,176,.35)}
+  .copy-btn.copied .i-copy{display:none}
+  .copy-btn.copied .i-check{display:block}
+  .copy-icon{width:32px;height:32px;padding:0;justify-content:center}
+
+  /* hero visual */
+  .hero-visual{min-width:0}
+  .server-panel{border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+  .scene{aspect-ratio:560/300;background:#0b0f1a}
+  .scene svg{width:100%;height:100%}
+  .server-row{display:flex;align-items:center;gap:12px;padding:16px;border-top:1px solid var(--line)}
+  .server-mark{width:40px;height:40px;flex:none;border-radius:9px;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center}
+  .server-mark svg{width:20px;height:20px;color:var(--accent)}
+  .server-name{font-size:16px;font-weight:500;letter-spacing:.02em}
+  .server-sub{font-size:13px;color:var(--text-3);margin-top:2px}
+  .server-ping{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--text-3);font-size:13px;font-variant-numeric:tabular-nums}
+  .bars{display:flex;align-items:flex-end;gap:2px;height:16px}
+  .bars i{width:3px;border-radius:1px;background:var(--line-2)}
+  .bars i.on{background:var(--accent)}
+  .bars i:nth-child(1){height:4px}
+  .bars i:nth-child(2){height:7px}
+  .bars i:nth-child(3){height:10px}
+  .bars i:nth-child(4){height:13px}
+  .bars i:nth-child(5){height:16px}
+  .server-stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+  .kpi{padding:16px}
+  .kpi + .kpi{border-left:1px solid var(--line)}
+  .kpi b{display:block;font-size:24px;font-weight:500;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .kpi span{display:block;margin-top:2px;font-size:13px;color:var(--text-3)}
+
+  /* stat band */
+  .stat-band{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stat{padding:24px}
+  .stat:first-child{padding-left:0}
+  .stat + .stat{border-left:1px solid var(--line)}
+  .stat b{display:block;font-size:28px;font-weight:500;letter-spacing:-.01em;line-height:1.1;font-variant-numeric:tabular-nums}
+  .stat span{display:block;margin-top:4px;font-size:13px;color:var(--text-3)}
+
+  /* sections */
+  .section{padding-top:104px}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:32px}
+  h2{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.15}
+  .sec-head p{max-width:400px;color:var(--text-2);font-size:15px;line-height:1.55;padding-bottom:4px}
+
+  /* modes */
+  .modes{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+  .mode{padding:24px;transition:background-color .14s var(--ease)}
+  .mode:nth-child(odd){border-right:1px solid var(--line)}
+  .mode:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .mode:hover{background:var(--surface-2)}
+  .mode svg{width:18px;height:18px;color:var(--text-3);stroke-width:1.5}
+  .mode h3{margin-top:16px;font-size:17px;font-weight:500}
+  .mode p{margin-top:6px;color:var(--text-2);font-size:15px;max-width:36ch}
+
+  /* plans */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .plan{display:flex;flex-direction:column;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+  .plan-featured{background:var(--surface-2);border-color:var(--line-2)}
+  .plan h3{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:500;letter-spacing:.02em}
+  .plan-note{font-size:12px;font-weight:500;color:var(--accent);letter-spacing:.01em}
+  .plan-price{margin-top:12px;display:flex;align-items:baseline;gap:8px}
+  .plan-price b{font-size:32px;font-weight:500;letter-spacing:-.01em;line-height:1;font-variant-numeric:tabular-nums}
+  .plan-price span{font-size:13px;color:var(--text-3)}
+  .plan ul{margin:24px 0;padding:24px 0 0;border-top:1px solid var(--line);list-style:none;display:grid;gap:12px}
+  .plan li{display:flex;gap:10px;font-size:15px;line-height:1.45;color:var(--text-2)}
+  .plan li svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--text-3);stroke-width:1.5}
+  .plan .btn{margin-top:auto;width:100%}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+  .step{border-top:1px solid var(--line);padding-top:20px}
+  .step-num{font-size:13px;color:var(--text-3);font-variant-numeric:tabular-nums;letter-spacing:.06em}
+  .step h3{margin-top:12px;font-size:18px;font-weight:500}
+  .step p{margin-top:8px;color:var(--text-2);font-size:15px;line-height:1.55}
+  .ip-inline{margin-top:16px;display:inline-flex;align-items:center;gap:8px}
+  .ip-inline code{font-family:var(--sans);font-size:15px;font-weight:500;letter-spacing:.01em}
+
+  /* faq */
+  .faq{max-width:760px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-size:16px;font-weight:500;cursor:pointer}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary svg{width:18px;height:18px;flex:none;color:var(--text-3);stroke-width:1.5;transition:transform .18s var(--ease)}
+  .faq details[open] summary svg{transform:rotate(180deg)}
+  .faq details p{padding:0 0 20px;color:var(--text-2);font-size:15px;line-height:1.55;max-width:620px}
+
+  /* footer */
+  .site-foot{margin-top:104px;border-top:1px solid var(--line);padding:32px 0 40px}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;font-size:13px;color:var(--text-3)}
+  .foot-links{display:flex;gap:24px}
+  .foot-links a{color:var(--text-2);text-decoration:none;transition:color .14s var(--ease)}
+  .foot-links a:hover{color:var(--text)}
+
+  /* motion */
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .hero-copy > *{animation:rise .42s var(--ease) both}
+  .hero-copy > *:nth-child(1){animation-delay:.02s}
+  .hero-copy > *:nth-child(2){animation-delay:.08s}
+  .hero-copy > *:nth-child(3){animation-delay:.14s}
+  .hero-copy > *:nth-child(4){animation-delay:.2s}
+  .hero-copy > *:nth-child(5){animation-delay:.26s}
+  .hero-visual{animation:rise .42s var(--ease) both;animation-delay:.12s}
+
+  @media (max-width:1024px){
+    .hero{grid-template-columns:minmax(0,1fr);gap:48px;padding:64px 0 64px}
+    .hero-visual{max-width:600px}
+    .section{padding-top:80px}
+  }
+  @media (max-width:900px){
+    .plans{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr;gap:24px}
+    .modes{grid-template-columns:1fr}
+    .mode:nth-child(odd){border-right:0}
+    .mode:nth-child(-n+3){border-bottom:1px solid var(--line)}
+    .mode:nth-child(4){border-bottom:0}
+    .stat-band{grid-template-columns:1fr 1fr}
+    .stat{padding:20px}
+    .stat:first-child{padding-left:0}
+    .stat:nth-child(odd){padding-left:0;border-left:0}
+    .stat:nth-child(even){border-left:1px solid var(--line)}
+    .stat:nth-child(n+3){border-top:1px solid var(--line)}
+    .sec-head{flex-direction:column;align-items:flex-start;gap:12px}
+    .sec-head p{padding-bottom:0}
+  }
+  @media (max-width:860px){
+    .nav{gap:16px}
+    .nav-links{display:none}
+    .nav-cta{display:none}
+    .nav-toggle{display:grid}
+    .site-head.open .nav-links{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:64px;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 24px 24px;margin-left:0}
+    .site-head.open .nav-links a{padding:12px 0;font-size:16px}
+    .site-head.open .nav-mobile-cta{display:inline-flex;margin-top:16px;align-self:flex-start}
+  }
+  @media (max-width:640px){
+    .wrap{width:calc(100% - 48px)}
+    .hero{padding:56px 0}
+    h1{font-size:clamp(34px,9.4vw,42px)}
+    .lead{font-size:17px}
+    .cta-row .btn{flex:1 1 100%}
+    .ip-row{display:flex;flex-wrap:wrap;width:100%;gap:8px 12px;padding:12px 12px 12px 16px}
+    .ip-label{flex:1 0 100%}
+    .ip-value{flex:1}
+    .section{padding-top:72px}
+    h2{font-size:28px}
+    .site-foot{margin-top:72px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head" id="site-head">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="AURORA CRAFT — на главную">
+      <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <rect x="9" y="1" width="2" height="2"/><rect x="8" y="3" width="4" height="2"/><rect x="7" y="5" width="6" height="2"/><rect x="6" y="7" width="8" height="2"/><rect x="5" y="9" width="10" height="2"/><rect x="4" y="11" width="12" height="2"/><rect x="3" y="13" width="14" height="2"/><rect x="9" y="15" width="2" height="4"/>
+      </svg>
+      AURORA CRAFT
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Разделы страницы">
+      <a href="#modes">Режимы</a>
+      <a href="#perks">Привилегии</a>
+      <a href="#start">Как начать</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-secondary nav-mobile-cta" href="#start">Играть</a>
+    </nav>
+    <a class="btn btn-secondary btn-sm nav-cta" href="#start">Играть</a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav-links">
+      <svg class="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      <svg class="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Сезон 4 · Ванилла+ · 1.21</p>
+        <h1>Уютное выживание<br>без лагов и читеров</h1>
+        <p class="lead">AURORA CRAFT — сервер с экономикой, кланами и ивентами каждые выходные. Поддержка 24/7.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#start">Начать играть</a>
+          <a class="btn btn-secondary" href="#perks">Смотреть привилегии</a>
+        </div>
+        <div class="ip-row">
+          <span class="ip-label">IP сервера</span>
+          <span class="ip-value">play.auroracraft.ru</span>
+          <button class="copy-btn" type="button" data-copy="play.auroracraft.ru">
+            <svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            <svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span class="copy-label">Скопировать</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <figure class="server-panel">
+          <div class="scene" role="img" aria-label="Ночной хвойный лес под северным сиянием и домик со светящимся окном">
+            <svg viewBox="0 0 560 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#111828"/>
+                  <stop offset=".55" stop-color="#0c121e"/>
+                  <stop offset="1" stop-color="#0b0f19"/>
+                </linearGradient>
+                <linearGradient id="aur" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#5fe3b0"/>
+                  <stop offset="1" stop-color="#48c4c6"/>
+                </linearGradient>
+                <radialGradient id="warm" cx=".5" cy=".5" r=".5">
+                  <stop offset="0" stop-color="#f2b45c" stop-opacity=".5"/>
+                  <stop offset="1" stop-color="#f2b45c" stop-opacity="0"/>
+                </radialGradient>
+                <filter id="b1" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="6"/></filter>
+                <filter id="b2" x="-20%" y="-80%" width="140%" height="260%"><feGaussianBlur stdDeviation="14"/></filter>
+                <symbol id="pine" viewBox="0 0 20 19" preserveAspectRatio="xMidYMax meet">
+                  <rect x="9" y="0" width="2" height="2"/><rect x="8" y="2" width="4" height="2"/><rect x="7" y="4" width="6" height="2"/><rect x="6" y="6" width="8" height="2"/><rect x="5" y="8" width="10" height="2"/><rect x="4" y="10" width="12" height="2"/><rect x="3" y="12" width="14" height="2"/><rect x="9" y="14" width="2" height="5"/>
+                </symbol>
+              </defs>
+              <rect width="560" height="300" fill="url(#sky)"/>
+              <g fill="#dfe7f2">
+                <circle cx="42" cy="34" r="1" opacity=".55"/><circle cx="88" cy="22" r=".8" opacity=".35"/><circle cx="130" cy="46" r="1.2" opacity=".5"/><circle cx="176" cy="30" r=".7" opacity=".4"/><circle cx="212" cy="58" r="1" opacity=".45"/><circle cx="250" cy="26" r=".9" opacity=".5"/><circle cx="288" cy="48" r=".7" opacity=".35"/><circle cx="330" cy="20" r="1.1" opacity=".55"/><circle cx="372" cy="40" r=".8" opacity=".4"/><circle cx="404" cy="18" r=".9" opacity=".5"/><circle cx="436" cy="52" r="1.2" opacity=".45"/><circle cx="470" cy="28" r=".7" opacity=".4"/><circle cx="502" cy="44" r="1" opacity=".5"/><circle cx="530" cy="22" r=".8" opacity=".35"/><circle cx="548" cy="58" r=".9" opacity=".4"/><circle cx="60" cy="72" r=".7" opacity=".3"/><circle cx="150" cy="86" r=".8" opacity=".3"/><circle cx="240" cy="96" r=".7" opacity=".28"/><circle cx="320" cy="84" r=".8" opacity=".3"/><circle cx="420" cy="92" r=".7" opacity=".25"/><circle cx="480" cy="76" r=".8" opacity=".3"/><circle cx="350" cy="64" r=".7" opacity=".3"/><circle cx="110" cy="100" r=".6" opacity=".25"/><circle cx="390" cy="70" r=".6" opacity=".25"/>
+              </g>
+              <g fill="none" stroke-linecap="round">
+                <path d="M-40 170 C 70 98 150 152 250 110 S 430 54 600 106" stroke="url(#aur)" stroke-width="54" opacity=".2" filter="url(#b2)"/>
+                <path d="M-40 132 C 90 70 190 122 300 84 S 500 36 610 82" stroke="#6fe9c0" stroke-width="18" opacity=".5" filter="url(#b1)"/>
+                <path d="M-30 198 C 110 142 220 184 350 134 S 540 94 610 132" stroke="#4fd6c9" stroke-width="10" opacity=".38" filter="url(#b1)"/>
+                <path d="M-20 150 C 100 92 200 136 320 96 S 520 50 600 92" stroke="#8bf2d2" stroke-width="3" opacity=".4"/>
+              </g>
+              <path d="M0 232 L70 214 L140 226 L210 208 L290 222 L360 210 L430 224 L500 212 L560 222 L560 300 L0 300 Z" fill="#121a28"/>
+              <g fill="#0a0f18">
+                <use href="#pine" x="4" y="214" width="28" height="26"/><use href="#pine" x="35" y="208" width="34" height="32"/><use href="#pine" x="78" y="216" width="25" height="24"/><use href="#pine" x="110" y="210" width="32" height="30"/><use href="#pine" x="153" y="218" width="23" height="22"/><use href="#pine" x="190" y="212" width="29" height="28"/><use href="#pine" x="228" y="216" width="25" height="24"/><use href="#pine" x="259" y="208" width="34" height="32"/><use href="#pine" x="305" y="214" width="27" height="26"/><use href="#pine" x="339" y="218" width="23" height="22"/><use href="#pine" x="438" y="212" width="29" height="28"/><use href="#pine" x="475" y="218" width="23" height="22"/><use href="#pine" x="504" y="210" width="32" height="30"/><use href="#pine" x="536" y="216" width="25" height="24"/>
+              </g>
+              <g fill="#080c13">
+                <use href="#pine" x="-18" y="222" width="51" height="48"/><use href="#pine" x="42" y="228" width="44" height="42"/><use href="#pine" x="114" y="220" width="53" height="50"/><use href="#pine" x="173" y="226" width="46" height="44"/><use href="#pine" x="237" y="230" width="42" height="40"/><use href="#pine" x="306" y="224" width="48" height="46"/><use href="#pine" x="424" y="228" width="44" height="42"/><use href="#pine" x="482" y="220" width="53" height="50"/><use href="#pine" x="529" y="226" width="46" height="44"/>
+              </g>
+              <rect x="0" y="268" width="560" height="32" fill="#070a10"/>
+              <rect x="0" y="268" width="560" height="1.5" fill="#1a2334" opacity=".9"/>
+              <ellipse cx="392" cy="272" rx="46" ry="6" fill="url(#warm)" opacity=".65"/>
+              <g>
+                <rect x="372" y="242" width="44" height="26" fill="#1b2334"/>
+                <path d="M366 244 L394 226 L422 244 Z" fill="#0b1019"/>
+                <rect x="404" y="230" width="6" height="12" fill="#0b1019"/>
+                <circle cx="392" cy="254" r="34" fill="url(#warm)"/>
+                <rect x="380" y="250" width="8" height="8" fill="#f2b45c"/>
+                <rect x="398" y="250" width="8" height="8" fill="#f2b45c" opacity=".85"/>
+              </g>
+              <g fill="#05070c">
+                <use href="#pine" x="-13" y="240" width="69" height="66"/><use href="#pine" x="50" y="252" width="57" height="54"/><use href="#pine" x="112" y="234" width="76" height="72"/><use href="#pine" x="184" y="248" width="61" height="58"/><use href="#pine" x="248" y="240" width="69" height="66"/><use href="#pine" x="316" y="252" width="57" height="54"/><use href="#pine" x="435" y="246" width="63" height="60"/><use href="#pine" x="485" y="232" width="78" height="74"/>
+              </g>
+            </svg>
+          </div>
+          <div class="server-row">
+            <span class="server-mark" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="currentColor"><rect x="9" y="1" width="2" height="2"/><rect x="8" y="3" width="4" height="2"/><rect x="7" y="5" width="6" height="2"/><rect x="6" y="7" width="8" height="2"/><rect x="5" y="9" width="10" height="2"/><rect x="4" y="11" width="12" height="2"/><rect x="3" y="13" width="14" height="2"/><rect x="9" y="15" width="2" height="4"/></svg>
+            </span>
+            <div>
+              <div class="server-name">AURORA CRAFT</div>
+              <div class="server-sub">Сезон 4 · Ванилла+ · 1.21</div>
+            </div>
+            <div class="server-ping">
+              <span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>
+              <span>32 мс</span>
+            </div>
+          </div>
+          <div class="server-stats">
+            <div class="kpi"><b>1 248</b><span>игроков онлайн</span></div>
+            <div class="kpi"><b>99.9%</b><span>аптайм</span></div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="stat-band" aria-label="Сервер в цифрах">
+      <div class="stat"><b>52 000+</b><span>игроков за сезон</span></div>
+      <div class="stat"><b>14</b><span>ивентов в месяц</span></div>
+      <div class="stat"><b>24/7</b><span>поддержка в Discord</span></div>
+      <div class="stat"><b>&lt; 40 мс</b><span>пинг по РФ и СНГ</span></div>
+    </section>
+
+    <section class="section" id="modes">
+      <div class="sec-head">
+        <h2>Режимы сервера</h2>
+        <p>Каждый найдёт своё: спокойное выживание, хардкорная анархия или быстрые мини-игры.</p>
+      </div>
+      <div class="modes">
+        <div class="mode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>
+          <h3>Выживание</h3>
+          <p>Классика с приватами, экономикой, аукционом и кастомными предметами.</p>
+        </div>
+        <div class="mode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.5 17-.5-1-.5 1h1z"/><path d="M15 22a1 1 0 0 0 1-1v-1a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20v1a1 1 0 0 0 1 1z"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="12" r="1"/></svg>
+          <h3>Анархия</h3>
+          <p>Никаких правил и приватов. Только ты, твоя база и рейдеры.</p>
+        </div>
+        <div class="mode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" x2="19" y1="19" y2="13"/><line x1="16" x2="20" y1="16" y2="20"/><line x1="19" x2="21" y1="21" y2="19"/><polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/><line x1="5" x2="9" y1="14" y2="18"/><line x1="7" x2="4" y1="17" y2="20"/><line x1="3" x2="5" y1="19" y2="21"/></svg>
+          <h3>Мини-игры</h3>
+          <p>BedWars, SkyWars и PvP-арена. Быстрые матчи 5 на 5.</p>
+        </div>
+        <div class="mode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8c0-2.76-2.46-5-5.5-5S2 5.24 2 8h2l1-1 1 1h4"/><path d="M13 7.14A5.82 5.82 0 0 1 16.5 6c3.04 0 5.5 2.24 5.5 5h-3l-1-1-1 1h-3"/><path d="M5.89 9.71c-2.15 2.15-2.3 5.47-.35 7.43l4.24-4.25.7-.7.71-.71 2.12-2.12c-1.95-1.96-5.27-1.8-7.42.35"/><path d="M11 15.5c.5 2.5-.17 4.5-1 6.5h4c2-5.5-.5-12-1-14"/></svg>
+          <h3>SkyBlock</h3>
+          <p>Развивай остров, выполняй квесты и соревнуйся с другими.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="perks">
+      <div class="sec-head">
+        <h2>Привилегии</h2>
+        <p>Покупка выдаётся автоматически в течение минуты. Никаких ожиданий и ручной выдачи.</p>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <h3>VIP</h3>
+          <p class="plan-price"><b>149 ₽</b><span>навсегда</span></p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Префикс [VIP] в чате</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Доступ к /kit vip раз в 12 часов</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>2 дополнительных привата</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Вход на полный сервер</li>
+          </ul>
+          <a class="btn btn-secondary" href="#start">Выбрать</a>
+        </article>
+        <article class="plan plan-featured">
+          <h3>PREMIUM <span class="plan-note">Популярный</span></h3>
+          <p class="plan-price"><b>399 ₽</b><span>навсегда</span></p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Всё из VIP</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Префикс [PREMIUM] и цветной чат</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>/kit premium раз в 6 часов</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>6 приватов и доступ к /craft</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Приоритет в поддержке</li>
+          </ul>
+          <a class="btn btn-primary" href="#start">Выбрать</a>
+        </article>
+        <article class="plan">
+          <h3>LEGEND</h3>
+          <p class="plan-price"><b>899 ₽</b><span>навсегда</span></p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Всё из PREMIUM</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Анимированный префикс [LEGEND]</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>/kit legend раз в 3 часа</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>12 приватов и /fly в хабе</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Личный варп и вход на ивенты</li>
+          </ul>
+          <a class="btn btn-secondary" href="#start">Выбрать</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="start">
+      <div class="sec-head">
+        <h2>Как начать играть</h2>
+        <p>Никаких сложных лаунчеров — добавь сервер в список и подключайся.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">01</span>
+          <h3>Открой Minecraft</h3>
+          <p>Любая версия 1.16–1.21. Поддерживается Java и Bedrock (через Geyser).</p>
+        </div>
+        <div class="step">
+          <span class="step-num">02</span>
+          <h3>Введи IP</h3>
+          <p>Добавь сервер в список и подключайся.</p>
+          <div class="ip-inline">
+            <code>play.auroracraft.ru</code>
+            <button class="copy-btn copy-icon" type="button" data-copy="play.auroracraft.ru" aria-label="Скопировать IP сервера">
+              <svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              <svg class="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">03</span>
+          <h3>Играй и качайся</h3>
+          <p>Выполняй квесты, вступай в клан и забирай награды за онлайн.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="sec-head">
+        <h2>Частые вопросы</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Сервер платный?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p>Нет, вход полностью бесплатный. Привилегии — это приятные бонусы, которые не ломают баланс.</p>
+        </details>
+        <details>
+          <summary>Как быстро приходит привилегия после оплаты?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p>Автоматически в течение 1–2 минут. Если что-то пошло не так — напиши в Discord, разберёмся за пару минут.</p>
+        </details>
+        <details>
+          <summary>Можно ли играть с телефона?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p>Да, на сервере настроен Geyser — заходи с Bedrock-клиента по тому же IP.</p>
+        </details>
+        <details>
+          <summary>Что с читерами и лагами?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <p>Стоит связка античитов и выделенный сервер с защитой от DDoS. За 3 сезона — 0 крупных сбоев.</p>
+        </details>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot">
+    <p>© 2026 AURORA CRAFT · Не связан с Mojang AB</p>
+    <nav class="foot-links" aria-label="Соцсети и правила">
+      <a href="#">Discord</a><a href="#">VK</a><a href="#">Telegram</a><a href="#">Правила</a>
+    </nav>
+  </div>
+</footer>
+
+<span class="sr-only" role="status" id="copy-status"></span>
+
+<script>
+(function () {
+  var head = document.getElementById('site-head');
+  var toggle = document.getElementById('nav-toggle');
+  var links = document.getElementById('nav-links');
+  if (toggle && head && links) {
+    toggle.addEventListener('click', function () {
+      var open = head.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    links.addEventListener('click', function (e) {
+      if (e.target.closest('a')) {
+        head.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  var status = document.getElementById('copy-status');
+  var timers = new WeakMap();
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (btn) {
+    var label = btn.querySelector('.copy-label');
+    var original = label ? label.textContent : '';
+    btn.addEventListener('click', function () {
+      var value = btn.getAttribute('data-copy');
+      function done() {
+        btn.classList.add('copied');
+        if (label) label.textContent = 'Скопировано';
+        if (status) status.textContent = 'IP ' + value + ' скопирован';
+        clearTimeout(timers.get(btn));
+        timers.set(btn, setTimeout(function () {
+          btn.classList.remove('copied');
+          if (label) label.textContent = original;
+          if (status) status.textContent = '';
+        }, 2000));
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(done, function () { fallback(value, done); });
+      } else {
+        fallback(value, done);
+      }
+    });
+  });
+  function fallback(value, done) {
+    var ta = document.createElement('textarea');
+    ta.value = value;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    done();
+  }
+})();
+</script>
+</body>
+</html>

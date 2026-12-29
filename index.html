@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Живое сравнение — AURORA CRAFT</title>
+<meta name="description" content="Живое сравнение: потяни ползунок и посмотри, как лендинг AURORA CRAFT выглядел до и после переработки.">
+<meta name="theme-color" content="#0a0c12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=Onest:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0c12;
+    --surface:#10131b;
+    --surface-2:#161a24;
+    --surface-3:#1d2230;
+    --line:rgba(238,240,245,.08);
+    --line-2:rgba(238,240,245,.14);
+    --text:#eef0f5;
+    --text-2:#a6adbc;
+    --text-3:#7c8496;
+    --accent:#5fe3b0;
+    --accent-ink:#06140e;
+    --serif:'Lora',Georgia,'Times New Roman',serif;
+    --sans:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.5;font-weight:400;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,p,ul{margin:0}
+  a{color:inherit}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  svg{display:block}
+  ::selection{background:rgba(95,227,176,.28)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+  .wrap{width:min(1200px,100% - 64px);margin-inline:auto}
+
+  .site-head{border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:32px;height:64px}
+  .brand{display:inline-flex;align-items:center;gap:10px;font-size:17px;font-weight:500;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+  .brand svg{width:20px;height:20px;color:var(--accent);flex:none}
+  .nav-link{margin-left:auto;display:inline-flex;align-items:center;gap:6px;color:var(--text-2);font-size:14px;text-decoration:none;padding:8px 0;white-space:nowrap;transition:color .14s var(--ease)}
+  .nav-link:hover{color:var(--text)}
+  .nav-link svg{width:16px;height:16px;stroke-width:1.5}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:10px;font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap;transition:background-color .14s var(--ease),border-color .14s var(--ease),color .14s var(--ease),transform .12s var(--ease)}
+  .btn:active{transform:scale(.98)}
+  .btn svg{width:16px;height:16px;stroke-width:1.5;flex:none}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-primary:hover{background:#74ecc1}
+  .btn-secondary{background:var(--surface-2);color:var(--text);border:1px solid var(--line-2)}
+  .btn-secondary:hover{background:var(--surface-3);border-color:rgba(238,240,245,.2)}
+  .btn-sm{height:40px;padding:0 16px;font-size:14px;border-radius:9px}
+
+  .intro{padding:64px 0 32px;max-width:760px}
+  .eyebrow{font-size:13px;color:var(--text-3);letter-spacing:.02em;margin-bottom:16px}
+  h1{font-family:var(--serif);font-weight:500;font-size:clamp(36px,4vw,54px);line-height:1.06;letter-spacing:-.02em}
+  .lead{margin-top:20px;font-size:18px;line-height:1.55;color:var(--text-2);max-width:36rem}
+
+  /* comparison stage */
+  .compare{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+  .compare-head{display:flex;justify-content:space-between;align-items:center;height:40px;padding:0 16px;border-bottom:1px solid var(--line);font-size:12px;font-weight:500;letter-spacing:.02em;color:var(--text-3)}
+  .stage{position:relative;height:clamp(520px,78vh,820px);--pos:50%}
+  .pane{position:absolute;inset:0}
+  .pane iframe{display:block;width:100%;height:100%;border:0}
+  .pane-new{clip-path:inset(0 0 0 var(--pos))}
+  .divider{position:absolute;top:0;bottom:0;left:var(--pos);width:1px;background:rgba(238,240,245,.55);z-index:3;pointer-events:none}
+  .handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--text);color:var(--bg);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+  .handle svg{width:20px;height:20px;stroke-width:1.5}
+  .compare:has(.slider:focus-visible) .handle{outline:2px solid var(--accent);outline-offset:3px}
+  .slider{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:4;-webkit-appearance:none;appearance:none;background:transparent}
+  .slider::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:100%}
+  .slider::-moz-range-thumb{width:44px;height:100%;border:0;background:transparent}
+
+  .under{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:20px}
+  .hint{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--text-3)}
+  .hint svg{width:16px;height:16px;stroke-width:1.5;flex:none}
+  .under-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+  .section{padding-top:96px}
+  h2{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.15}
+  .changes{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:32px}
+  .change{border-top:1px solid var(--line);padding:20px 0 28px}
+  .change h3{font-size:13px;font-weight:500;color:var(--text-3);letter-spacing:.02em}
+  .change p{margin-top:8px;font-size:15px;line-height:1.55;color:var(--text-2);max-width:44ch}
+
+  .site-foot{margin-top:96px;border-top:1px solid var(--line);padding:32px 0 40px}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;font-size:13px;color:var(--text-3)}
+  .foot-links{display:flex;gap:24px}
+  .foot-links a{color:var(--text-2);text-decoration:none;transition:color .14s var(--ease)}
+  .foot-links a:hover{color:var(--text)}
+
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .intro > *{animation:rise .42s var(--ease) both}
+  .intro > *:nth-child(1){animation-delay:.02s}
+  .intro > *:nth-child(2){animation-delay:.08s}
+  .intro > *:nth-child(3){animation-delay:.14s}
+  .compare{animation:rise .42s var(--ease) both;animation-delay:.18s}
+
+  @media (max-width:900px){
+    .changes{grid-template-columns:1fr;gap:0}
+    .change{padding:16px 0 24px}
+  }
+  @media (max-width:640px){
+    .wrap{width:calc(100% - 48px)}
+    .nav{gap:16px}
+    .brand{font-size:15px}
+    .nav-link{font-size:13px}
+    .intro{padding:40px 0 24px}
+    .lead{font-size:16px}
+    .section{padding-top:72px}
+    h2{font-size:26px}
+    .stage{height:clamp(440px,72vh,640px)}
+    .under{align-items:flex-start;flex-direction:column;gap:16px}
+    .under-actions{width:100%}
+    .under-actions .btn{flex:1 1 auto}
+    .site-foot{margin-top:72px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="AURORA CRAFT — живое сравнение">
+      <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <rect x="9" y="1" width="2" height="2"/><rect x="8" y="3" width="4" height="2"/><rect x="7" y="5" width="6" height="2"/><rect x="6" y="7" width="8" height="2"/><rect x="5" y="9" width="10" height="2"/><rect x="4" y="11" width="12" height="2"/><rect x="3" y="13" width="14" height="2"/><rect x="9" y="15" width="2" height="4"/>
+      </svg>
+      AURORA CRAFT
+    </a>
+    <a class="nav-link" href="https://gogalcg.github.io/aurora-craft/" target="_blank" rel="noopener" aria-label="Новая версия сайта">Новая версия<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="intro">
+      <p class="eyebrow">AURORA CRAFT · было и стало</p>
+      <h1>Живое сравнение</h1>
+      <p class="lead">Потяни ползунок, чтобы увидеть, как лендинг выглядел до переработки и что в нём изменилось. Обе страницы внутри — настоящие.</p>
+    </section>
+
+    <section class="compare" aria-label="Сравнение старой и новой версий лендинга">
+      <div class="compare-head"><span>Было</span><span>Стало</span></div>
+      <div class="stage" id="compare">
+        <div class="pane pane-old">
+          <iframe src="old.html" title="Старая версия лендинга AURORA CRAFT" tabindex="-1"></iframe>
+        </div>
+        <div class="pane pane-new">
+          <iframe src="new.html" title="Новая версия лендинга AURORA CRAFT" tabindex="-1"></iframe>
+        </div>
+        <div class="divider" aria-hidden="true">
+          <span class="handle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 8 4 4-4 4"/><path d="M2 12h20"/><path d="m6 8-4 4 4 4"/></svg></span>
+        </div>
+        <input class="slider" id="slider" type="range" min="0" max="100" step="0.1" value="50" aria-label="Сдвинуть границу сравнения">
+      </div>
+    </section>
+
+    <div class="under">
+      <p class="hint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 8 4 4-4 4"/><path d="M2 12h20"/><path d="m6 8-4 4 4 4"/></svg>
+        Тяни за ползунок или используй стрелки ← →
+      </p>
+      <div class="under-actions">
+        <a class="btn btn-secondary btn-sm" href="old.html" target="_blank" rel="noopener">Старая версия<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+        <a class="btn btn-primary btn-sm" href="https://gogalcg.github.io/aurora-craft/" target="_blank" rel="noopener">Новая версия<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+      </div>
+    </div>
+
+    <section class="section" aria-labelledby="changes-title">
+      <h2 id="changes-title">Что изменилось</h2>
+      <div class="changes">
+        <div class="change">
+          <h3>Цвет</h3>
+          <p>Один мятный акцент вместо фиолетово-голубых градиентов, свечений и цветных пятен на фоне.</p>
+        </div>
+        <div class="change">
+          <h3>Шрифты</h3>
+          <p>Lora для заголовков и Onest для интерфейса вместо тяжёлого Unbounded в 800 и пяти размеров текста.</p>
+        </div>
+        <div class="change">
+          <h3>Иконки</h3>
+          <p>Линейные иконки 18 px вместо эмодзи в карточках режимов и звёздочек в списках привилегий.</p>
+        </div>
+        <div class="change">
+          <h3>Герой</h3>
+          <p>Сцена с северным сиянием, лесом и домиком вместо парящих кубов и неоновой сетки на фоне.</p>
+        </div>
+        <div class="change">
+          <h3>Тексты</h3>
+          <p>Заголовок говорит, что за сервер, а подписи, кнопки и FAQ — без восклицательных знаков и лишних бейджей.</p>
+        </div>
+        <div class="change">
+          <h3>Ритм</h3>
+          <p>Отступы по шкале 4 px, таблица режимов вместо четырёх одинаковых карточек и спокойная полоса цифр.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot">
+    <p>© 2026 AURORA CRAFT · Не связан с Mojang AB</p>
+    <nav class="foot-links" aria-label="Версии сайта">
+      <a href="old.html" target="_blank" rel="noopener">Было</a>
+      <a href="https://gogalcg.github.io/aurora-craft/" target="_blank" rel="noopener">Стало</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var compare = document.getElementById('compare');
+  var slider = document.getElementById('slider');
+  if (!compare || !slider) return;
+  function set(v) { compare.style.setProperty('--pos', v + '%'); }
+  slider.addEventListener('input', function () { set(slider.value); });
+  set(slider.value);
+})();
+</script>
+</body>
+</html>
